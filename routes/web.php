@@ -10,3 +10,6 @@ Route::get('/', function () {
 Route::get('/', [MediaItemController::class, 'index'])->name('media.index');
 Route::get('/media/create', [MediaItemController::class, 'create'])->name('media.create');
 Route::post('/media', [MediaItemController::class, 'store'])->name('media.store');
+Route::get('/media/{media}/edit', [MediaItemController::class, 'edit'])->name('media.edit');
+Route::put('/media/{media}', [MediaItemController::class, 'update'])->name('media.update');
+Route::delete('/media/{media}', [MediaItemController::class, 'destroy'])->name('media.destroy');
