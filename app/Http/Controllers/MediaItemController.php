@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\MediaItem;
+use Illuminate\Http\Request;
+
+class MediaItemController extends Controller
+{
+    public function index()
+    {
+        $items = MediaItem::latest()->get();
+        return view('media.index', compact('items'));
+    }
+
+    public function create()
+    {
+        return view('media.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title'    => 'required|string|max:255',
+            'category' => 'required|in:film,anime,game',
+            'status'   => 'required|in:wishlist,watching,completed',
+            'rating'   => 'nullable|integer|min:1|max:10',
+            'notes'    => 'nullable|string',
+        ]);
+
+        MediaItem::create($validated);
+
+        return redirect()->route('media.index')
+            ->with('success', 'Item berhasil ditambahkan ke watchlist!');
+    }
+}
