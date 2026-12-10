@@ -34,6 +34,12 @@ class MediaItemController extends Controller
             ->with('success', 'Item berhasil ditambahkan ke watchlist!');
     }
 
+    public function show(MediaItem $media)
+    {
+        $media->load('logs');
+        return view('media.show', compact('media'));
+    }   
+
     public function edit(MediaItem $media)
     {
     return view('media.edit', compact('media'));

@@ -20,9 +20,5 @@ class MediaLogController extends Controller
         return back()->with('success', 'Riwayat sesi berhasil ditambahkan.');
     }
 
-    public function show(MediaItem $media)
-    {
-    $media->load('logs');
-    return view('media.show', compact('media'));
-    }
+    
 }
