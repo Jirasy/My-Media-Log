@@ -10,12 +10,12 @@ class MediaItemController extends Controller
     public function index()
     {
         $items = MediaItem::latest()->get();
-        return view('index', compact('items'));
+        return view('media.index', compact('items'));
     }
 
     public function create()
     {
-        return view('create');
+        return view('media.create');
     }
 
     public function store(Request $request)
@@ -30,13 +30,13 @@ class MediaItemController extends Controller
 
         MediaItem::create($validated);
 
-        return redirect()->route('index')
+        return redirect()->route('media.index')
             ->with('success', 'Item berhasil ditambahkan ke watchlist!');
     }
 
     public function edit(MediaItem $media)
     {
-    return view('edit', compact('media'));
+    return view('media.edit', compact('media'));
     }
 
      function update(Request $request, MediaItem $media)
@@ -51,7 +51,7 @@ class MediaItemController extends Controller
 
     $media->update($validated);
 
-    return redirect()->route('index')
+    return redirect()->route('media.index')
         ->with('success', 'Data berhasil diperbarui!');
     }  
 
@@ -59,7 +59,7 @@ class MediaItemController extends Controller
     {
     $media->delete();
 
-    return redirect()->route('index')
+    return redirect()->route('media.index')
         ->with('success', 'Data berhasil dihapus.');
     }
 }
