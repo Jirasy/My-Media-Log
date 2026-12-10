@@ -1,119 +1,113 @@
 @extends('layouts.app')
 
-@section('title', 'My Media Log — Koleksi Pribadi')
+@section('title', 'My Media Log')
 
 @section('content')
-    <!-- Notifikasi -->
     @if (session('success'))
-        <div class="mb-6 flex items-center justify-between px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+        <div class="mb-6 flex items-center justify-between px-4 py-3 border border-emerald-500/30 bg-emerald-950/30 text-emerald-200 text-sm">
             <span>{{ session('success') }}</span>
-            <button onclick="this.parentElement.remove()" class="text-emerald-400 hover:text-white font-bold">&times;</button>
+            <button type="button" onclick="this.parentElement.remove()" class="font-mono-meta text-xs uppercase text-emerald-300 hover:text-white">
+                Tutup
+            </button>
         </div>
     @endif
 
-    <!-- Header & Stats Ringkas -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#232a36] pb-6">
         <div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Watchlist & Game Log</h1>
-            <p class="text-slate-400 text-sm mt-1">Total <span class="text-white font-semibold">{{ $items->count() }}</span> judul tersimpan di database lokal.</p>
+            <p class="font-mono-meta text-xs uppercase tracking-widest text-[#8b95a5] mb-1">
+                Arsip Pribadi // Lokal
+            </p>
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#eceff4]">
+                Daftar Media
+            </h1>
+            <p class="text-sm text-[#8b95a5] mt-1">
+                Tersimpan <span class="font-mono-meta text-[#eceff4]">{{ $items->count() }}</span> entri.
+            </p>
         </div>
 
-        <!-- Search Box JS -->
-        <div class="relative w-full sm:w-64">
+        <div class="w-full sm:w-64">
             <input type="text" id="searchInput" placeholder="Cari judul..."
-                   class="w-full pl-3.5 pr-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+                   class="w-full px-3.5 py-2 bg-[#12161c] border border-[#232a36] text-sm text-[#eceff4] placeholder-[#8b95a5] focus:outline-none focus:border-[#8b95a5]">
         </div>
     </div>
 
-    <!-- Filter Pills -->
     <div class="flex flex-wrap gap-2 mb-6" id="filterPills">
-        <button data-filter="all" class="filter-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-indigo-600 text-white transition">Semua</button>
-        <button data-filter="film" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition">🎬 Film</button>
-        <button data-filter="anime" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition">⛩️ Anime</button>
-        <button data-filter="game" class="filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 transition">🎮 Game</button>
+        <button type="button" data-filter="all" class="filter-pill-khas is-active px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Semua
+        </button>
+        <button type="button" data-filter="film" class="filter-pill-khas px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Film
+        </button>
+        <button type="button" data-filter="anime" class="filter-pill-khas px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Anime
+        </button>
+        <button type="button" data-filter="game" class="filter-pill-khas px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Game
+        </button>
     </div>
 
-    <!-- Grid Cards -->
-    <div id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         @forelse ($items as $item)
             @php
-                $catStyle = match($item->category) {
-                    'film'  => 'bg-sky-500/10 text-sky-400 border-sky-500/20',
-                    'anime' => 'bg-pink-500/10 text-pink-400 border-pink-500/20',
-                    'game'  => 'bg-violet-500/10 text-violet-400 border-violet-500/20',
-                    default => 'bg-slate-800 text-slate-300',
-                };
-
-                $statusLabel = match($item->status) {
-                    'wishlist'  => ['Wishlist', 'text-amber-400 bg-amber-500/10'],
-                    'watching'  => ['Sedang Diikuti', 'text-blue-400 bg-blue-500/10'],
-                    'completed' => ['Selesai', 'text-emerald-400 bg-emerald-500/10'],
-                    default     => [$item->status, 'text-slate-400 bg-slate-800'],
+                $statusText = match($item->status) {
+                    'wishlist'  => 'Wishlist',
+                    'watching'  => 'Sedang Diikuti',
+                    'completed' => 'Selesai',
+                    default     => $item->status,
                 };
             @endphp
 
-            <div class="media-card group flex flex-col justify-between bg-slate-900/70 hover:bg-slate-900 border border-slate-800/90 hover:border-indigo-500/50 rounded-2xl p-5 transition duration-200"
-                 data-category="{{ $item->category }}"
-                 data-title="{{ strtolower($item->title) }}">
-
+            <article class="media-card-khas flex flex-col justify-between p-5"
+                     data-category="{{ $item->category }}"
+                     data-title="{{ strtolower($item->title) }}">
                 <div>
-                    <!-- Top Badges -->
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold uppercase tracking-wider border {{ $catStyle }}">
-                            {{ $item->category }}
-                        </span>
-
+                    <div class="flex items-center justify-between gap-2 mb-3 font-mono-meta text-[11px] uppercase tracking-wider">
+                        <span class="text-[#8b95a5]">{{ $item->category }}</span>
                         @if ($item->rating)
-                            <span class="inline-flex items-center gap-1 text-xs font-bold text-amber-400">
-                                ★ {{ $item->rating }}<span class="text-slate-500 font-normal">/10</span>
-                            </span>
+                            <span class="text-[#eceff4]">{{ $item->rating }}/10</span>
                         @endif
                     </div>
 
-                    <!-- Title -->
-                    <h2 class="text-lg font-bold text-white group-hover:text-indigo-300 transition line-clamp-2">
+                    <h2 class="text-lg font-bold text-[#eceff4] leading-snug">
                         {{ $item->title }}
                     </h2>
 
-                    <!-- Status Badge -->
-                    <div class="mt-2">
-                        <span class="inline-block px-2 py-0.5 rounded text-xs font-medium {{ $statusLabel[1] }}">
-                            • {{ $statusLabel[0] }}
-                        </span>
-                    </div>
+                    <p class="font-mono-meta text-xs text-[#8b95a5] mt-2">
+                        Status: <span class="text-[#eceff4]">{{ $statusText }}</span>
+                    </p>
 
-                    <!-- Notes -->
                     @if ($item->notes)
-                        <p class="mt-3 text-sm text-slate-400 line-clamp-3 leading-relaxed">
-                            "{{ $item->notes }}"
+                        <p class="mt-3 text-sm text-[#8b95a5] leading-relaxed">
+                            {{ $item->notes }}
                         </p>
                     @endif
                 </div>
 
-                <!-- Card Footer Actions -->
-                <div class="mt-5 pt-3.5 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                    <span class="text-slate-500">{{ $item->created_at->diffForHumans() }}</span>
+                <div class="mt-5 pt-3 border-t border-[#232a36] flex items-center justify-between text-xs">
+                    <span class="font-mono-meta text-[11px] text-[#8b95a5]">
+                        {{ $item->created_at->diffForHumans() }}
+                    </span>
 
-                    <div class="flex items-center gap-3">
-                        <a href="{{ route('media.edit', $item) }}" class="text-slate-300 hover:text-indigo-400 font-medium transition">
+                    <div class="flex items-center gap-4 font-mono-meta text-xs">
+                        <a href="{{ route('media.edit', $item) }}" class="action-link-khas text-[#eceff4]">
                             Edit
                         </a>
 
                         <form action="{{ route('media.destroy', $item) }}" method="POST" class="delete-form inline">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="text-slate-400 hover:text-rose-400 font-medium transition cursor-pointer">
+                            <button type="submit" class="action-link-khas text-rose-400 cursor-pointer">
                                 Hapus
                             </button>
                         </form>
                     </div>
                 </div>
-            </div>
+            </article>
         @empty
-            <div class="col-span-full text-center py-16 border border-dashed border-slate-800 rounded-2xl">
-                <p class="text-slate-400 text-sm">Belum ada koleksi yang dicatat.</p>
-                <a href="{{ route('media.create') }}" class="inline-block mt-3 text-indigo-400 hover:text-indigo-300 text-sm font-semibold">
-                    + Tambah judul pertama sekarang
+            <div class="col-span-full text-center py-14 border border-dashed border-[#232a36]">
+                <p class="text-sm text-[#8b95a5]">Belum ada entri tersimpan.</p>
+                <a href="{{ route('media.create') }}" class="action-link-khas inline-block mt-3 font-mono-meta text-xs uppercase text-[#eceff4]">
+                    + Tambah entri pertama
                 </a>
             </div>
         @endforelse
@@ -122,7 +116,7 @@
     <script>
         let activeCategory = 'all';
         const searchInput = document.getElementById('searchInput');
-        const cards = document.querySelectorAll('.media-card');
+        const cards = document.querySelectorAll('.media-card-khas');
 
         function filterCards() {
             const keyword = searchInput.value.toLowerCase().trim();
@@ -135,15 +129,10 @@
             });
         }
 
-        document.querySelectorAll('.filter-btn').forEach(btn => {
+        document.querySelectorAll('.filter-pill-khas').forEach(btn => {
             btn.addEventListener('click', function () {
-                document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-indigo-600', 'text-white');
-                    b.classList.add('bg-slate-900', 'text-slate-400', 'border', 'border-slate-800');
-                });
-                this.classList.remove('bg-slate-900', 'text-slate-400', 'border', 'border-slate-800');
-                this.classList.add('bg-indigo-600', 'text-white');
-
+                document.querySelectorAll('.filter-pill-khas').forEach(b => b.classList.remove('is-active'));
+                this.classList.add('is-active');
                 activeCategory = this.dataset.filter;
                 filterCards();
             });
@@ -153,7 +142,7 @@
 
         document.querySelectorAll('.delete-form').forEach(form => {
             form.addEventListener('submit', function (e) {
-                if (!confirm('Yakin mau menghapus judul ini dari log?')) {
+                if (!confirm('Hapus entri ini secara permanen?')) {
                     e.preventDefault();
                 }
             });
