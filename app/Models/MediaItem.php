@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class MediaItem extends Model
 {
@@ -13,4 +14,9 @@ class MediaItem extends Model
         'rating',
         'notes',
     ];
+
+    public function logs(): HasMany
+    {   
+        return $this->hasMany(MediaLog::class)->latest('logged_at');
+    }
 }

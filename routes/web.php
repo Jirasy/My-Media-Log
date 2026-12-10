@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\MediaItemController;
+use App\Http\Controllers\MediaLogController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -13,3 +14,6 @@ Route::post('/media', [MediaItemController::class, 'store'])->name('media.store'
 Route::get('/media/{media}/edit', [MediaItemController::class, 'edit'])->name('media.edit');
 Route::put('/media/{media}', [MediaItemController::class, 'update'])->name('media.update');
 Route::delete('/media/{media}', [MediaItemController::class, 'destroy'])->name('media.destroy');
+
+Route::post('/media/{media}/logs', [MediaLogController::class, 'store'])->name('media.logs.store');
+Route::get('/media/{media}', [MediaItemController::class, 'show'])->name('media.show');
