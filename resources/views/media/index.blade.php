@@ -46,6 +46,21 @@
         </button>
     </div>
 
+    <div class="flex flex-wrap gap-2 mb-6" id="statusFilterPills">
+        <button type="button" data-status="all" class="status-pill-khas filter-pill-khas is-active px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Semua Status
+        </button>
+        <button type="button" data-status="wishlist" class="status-pill-khas filter-pill-khas px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Wishlist
+        </button>
+        <button type="button" data-status="watching" class="status-pill-khas filter-pill-khas px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Sedang Diikuti
+        </button>
+        <button type="button" data-status="completed" class="status-pill-khas filter-pill-khas px-3.5 py-1.5 text-xs uppercase tracking-wider">
+            Selesai
+        </button>
+    </div>
+
     <div id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         @forelse ($items as $item)
             @php
@@ -59,6 +74,7 @@
 
             <article class="media-card-khas flex flex-col justify-between p-5"
                      data-category="{{ $item->category }}"
+                     data-status="{{ $item->status }}"
                      data-title="{{ strtolower($item->title) }}">
                 <div>
                     <div class="flex items-center justify-between gap-2 mb-3 font-mono-meta text-[11px] uppercase tracking-wider">
@@ -115,6 +131,7 @@
 
     <script>
         let activeCategory = 'all';
+        let activeStatus = 'all';
         const searchInput = document.getElementById('searchInput');
         const cards = document.querySelectorAll('.media-card-khas');
 
@@ -122,18 +139,29 @@
             const keyword = searchInput.value.toLowerCase().trim();
             cards.forEach(card => {
                 const cat = card.dataset.category;
+                const status = card.dataset.status;
                 const title = card.dataset.title;
                 const matchCat = (activeCategory === 'all' || cat === activeCategory);
+                const matchStatus = (activeStatus === 'all' || status === activeStatus);
                 const matchText = title.includes(keyword);
-                card.style.display = (matchCat && matchText) ? '' : 'none';
+                card.style.display = (matchCat && matchStatus && matchText) ? '' : 'none';
             });
         }
 
-        document.querySelectorAll('.filter-pill-khas').forEach(btn => {
+        document.querySelectorAll('.filter-pill-khas[data-filter]').forEach(btn => {
             btn.addEventListener('click', function () {
-                document.querySelectorAll('.filter-pill-khas').forEach(b => b.classList.remove('is-active'));
+                document.querySelectorAll('.filter-pill-khas[data-filter]').forEach(b => b.classList.remove('is-active'));
                 this.classList.add('is-active');
                 activeCategory = this.dataset.filter;
+                filterCards();
+            });
+        });
+
+        document.querySelectorAll('.status-pill-khas').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.status-pill-khas').forEach(b => b.classList.remove('is-active'));
+                this.classList.add('is-active');
+                activeStatus = this.dataset.status;
                 filterCards();
             });
         });

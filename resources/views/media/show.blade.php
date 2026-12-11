@@ -63,6 +63,13 @@
                 @if ($log->notes)
                     <p class="text-sm text-[#8b95a5] mt-2">{{ $log->notes }}</p>
                 @endif
+                <form action="{{ route('media.logs.destroy', $log) }}" method="POST" class="delete-form mt-2">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="action-link-khas font-mono-meta text-xs text-rose-400 cursor-pointer">
+                        Hapus sesi
+                    </button>
+                </form>
             </div>
         @empty
             <p class="text-sm text-[#8b95a5]">Belum ada catatan sesi untuk item ini.</p>

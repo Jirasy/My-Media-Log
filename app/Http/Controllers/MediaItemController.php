@@ -9,8 +9,8 @@ class MediaItemController extends Controller
 {
     public function index()
     {
-        $items = MediaItem::latest()->get();
-        return view('media.index', compact('items'));
+        $items = MediaItem::withCount('logs')->latest()->get();
+    return view('media.index', compact('items'));
     }
 
     public function create()

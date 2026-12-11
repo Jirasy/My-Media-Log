@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\MediaItem;
+use App\Models\MediaLog;
 use Illuminate\Http\Request;
 
 class MediaLogController extends Controller
@@ -17,8 +18,13 @@ class MediaLogController extends Controller
 
         $media->logs()->create($validated);
 
-        return back()->with('success', 'Riwayat sesi berhasil ditambahkan.');
+        return back()->with('success', 'Riwayat sesi berhasil dicatat.');
     }
 
-    
+    public function destroy(MediaLog $log)
+    {
+        $log->delete();
+
+        return back()->with('success', 'Riwayat sesi dihapus.');
+    }
 }
